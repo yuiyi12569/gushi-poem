@@ -1,6 +1,6 @@
 var CACHE_NAME = 'poem-v1';
 var FILES_TO_CACHE = [
-  '每日古诗.html',
+  'index.htmll',
   'manifest.json',
   'icon.png'
 ];
