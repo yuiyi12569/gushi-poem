@@ -1,0 +1,14 @@
+{
+  "name": "每日古诗",
+  "short_name": "古诗",
+  "start_url": "每日古诗.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f0e8",
+  "theme_color": "#8b4513",
+  "description": "每日一首唐诗宋词，有声音有解读",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
