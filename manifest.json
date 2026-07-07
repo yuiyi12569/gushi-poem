@@ -1,7 +1,7 @@
 {
   "name": "每日古诗",
   "short_name": "古诗",
-  "start_url": "每日古诗.html",
+  "start_url": "index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f5f0e8",
