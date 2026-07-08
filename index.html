@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>每日古诗</title>
+<title>每日宋词</title>
 
-<!-- PWA 配置 -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8b4513">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="每日古诗">
+<meta name="apple-mobile-web-app-title" content="每日宋词">
 <link rel="apple-touch-icon" href="icon.png">
 
 <style>
@@ -62,8 +61,8 @@
   .date-sub { font-size: 13px; color: var(--text-light); letter-spacing: 2px; }
 
   .poem-title {
-    text-align: center; font-size: 32px; font-weight: bold;
-    color: var(--accent); letter-spacing: 6px; margin-bottom: 8px; line-height: 1.4;
+    text-align: center; font-size: 28px; font-weight: bold;
+    color: var(--accent); letter-spacing: 4px; margin-bottom: 8px; line-height: 1.4;
   }
   .poem-author {
     text-align: center; font-size: 15px; color: var(--text-light);
@@ -72,10 +71,9 @@
   .poem-author .dynasty { color: var(--gold); margin-right: 4px; }
 
   .poem-body {
-    text-align: center; font-size: 22px; line-height: 2.4;
-    letter-spacing: 4px; margin-bottom: 32px; color: #2c2416; padding: 0 20px;
+    text-align: left; line-height: 2.2; font-size: 18px;
+    letter-spacing: 2px; margin-bottom: 32px; color: #2c2416; padding: 0 12px;
   }
-  .poem-body.lyric { text-align: left; line-height: 2.2; font-size: 18px; letter-spacing: 2px; }
 
   .divider {
     text-align: center; color: var(--border); letter-spacing: 8px;
@@ -130,7 +128,7 @@
     position: absolute; bottom: 28px; right: 32px;
     width: 52px; height: 52px; border: 2.5px solid var(--red-seal);
     border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    color: var(--red-seal); font-size: 20px; font-weight: bold;
+    color: var(--red-seal); font-size: 18px; font-weight: bold;
     transform: rotate(-15deg); opacity: 0.65; user-select: none;
   }
 
@@ -153,39 +151,37 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* 页面计数器 */
   .page-counter {
     text-align: center; font-size: 12px; color: var(--border);
     letter-spacing: 2px; margin-top: 8px;
   }
 
   @media (max-width: 600px) {
-    .card { padding: 32px 20px 28px; }
-    .poem-title { font-size: 26px; letter-spacing: 4px; }
-    .poem-body { font-size: 18px; line-height: 2.2; padding: 0 8px; }
-    .poem-body.lyric { font-size: 15px; }
+    .card { padding: 32px 18px 28px; }
+    .poem-title { font-size: 24px; letter-spacing: 3px; }
+    .poem-body { font-size: 15px; line-height: 2; padding: 0 4px; }
     .date-main { font-size: 22px; }
-    .seal { width: 40px; height: 40px; font-size: 16px; bottom: 18px; right: 18px; }
+    .seal { width: 40px; height: 40px; font-size: 14px; bottom: 18px; right: 18px; }
     .btn { font-size: 12px; padding: 7px 12px; letter-spacing: 1px; }
   }
 </style>
 </head>
 <body>
-<div class="bg-char tl" id="bgChar1">诗</div>
-<div class="bg-char br" id="bgChar2">词</div>
+<div class="bg-char tl">词</div>
+<div class="bg-char br">宋</div>
 
 <div class="container">
-  <div class="ornament-top">❖ 每日一首 · 诗香满怀 ❖</div>
+  <div class="ornament-top">❖ 每日一阕 · 词香满怀 ❖</div>
 
   <div class="card fade-in" id="card">
     <div class="date-header">
       <div class="date-main" id="dateMain"></div>
       <div class="date-sub" id="dateSub"></div>
     </div>
-    <div style="text-align:center"><span class="category-tag" id="categoryTag"></span></div>
+    <div style="text-align:center"><span class="category-tag">宋词</span></div>
     <div class="poem-title" id="poemTitle"></div>
     <div class="poem-author" id="poemAuthor"></div>
-    <div class="poem-body" id="poemBody"></div>
+    <div class="poem-body lyric" id="poemBody"></div>
     <div class="divider">· · ❖ · ·</div>
     <div class="interpretation">
       <div class="interpretation-label">【 赏 析 】</div>
@@ -202,128 +198,139 @@
     </div>
     <div class="page-counter" id="pageCounter"></div>
 
-    <div class="seal" id="seal">诗</div>
+    <div class="seal">词</div>
   </div>
 
-  <div class="ornament-bottom" style="text-align:center;color:var(--border);font-size:14px;letter-spacing:4px;opacity:0.5;margin-top:20px;">— 唐诗宋词 · 每日共赏 —</div>
+  <div class="ornament-bottom" style="text-align:center;color:var(--border);font-size:14px;letter-spacing:4px;opacity:0.5;margin-top:20px;">— 宋词精选 · 每日共赏 —</div>
 </div>
 
 <script>
-// ==================== 注册 Service Worker ====================
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 
-// ==================== 诗词数据库（36首） ====================
+// ==================== 宋词数据库（40首） ====================
 var poems = [
-  { id:1, title:'静夜思', author:'李白', dynasty:'唐', category:'唐诗',
-    text:'床前明月光，\n疑是地上霜。\n举头望明月，\n低头思故乡。',
-    interpretation:'明亮的月光洒在床前，仿佛地上泛起了一层白霜。抬头望着天上的一轮明月，不由得低下头来，思念起远方的故乡。全诗仅二十字，却将游子的思乡之情刻画得淋漓尽致，语言朴素自然，意境深远悠长，是千古传诵的名篇。' },
-  { id:2, title:'登鹳雀楼', author:'王之涣', dynasty:'唐', category:'唐诗',
-    text:'白日依山尽，\n黄河入海流。\n欲穷千里目，\n更上一层楼。',
-    interpretation:'夕阳依傍着西山慢慢沉落，滔滔黄河朝着大海奔流不息。若想把千里的风光景物看够，那就要登上更高的一层城楼。此诗以壮阔的景色抒发了登高望远的豪情，"欲穷千里目，更上一层楼"成为千古名句，激励着一代又一代人不断进取。' },
-  { id:3, title:'春晓', author:'孟浩然', dynasty:'唐', category:'唐诗',
-    text:'春眠不觉晓，\n处处闻啼鸟。\n夜来风雨声，\n花落知多少。',
-    interpretation:'春天的夜晚睡得格外香甜，不知不觉天已经亮了。醒来后听到到处都是鸟儿的啼鸣。回想起昨夜的风雨声，不知那些盛开的花儿被吹落了多少。诗人以简洁的语言捕捉了春日清晨的瞬间感受，既有对春光的热爱，也暗含惜春的淡淡惆怅。' },
-  { id:4, title:'江雪', author:'柳宗元', dynasty:'唐', category:'唐诗',
-    text:'千山鸟飞绝，\n万径人踪灭。\n孤舟蓑笠翁，\n独钓寒江雪。',
-    interpretation:'所有山岭上飞鸟绝迹，所有道路上看不见人的踪影。只有江面上一叶孤舟，一位身披蓑衣头戴斗笠的老翁，独自在漫天飞雪的寒江上垂钓。这是一幅极致的寒江独钓图，也是诗人被贬后孤傲不屈精神的写照。' },
-  { id:5, title:'相思', author:'王维', dynasty:'唐', category:'唐诗',
-    text:'红豆生南国，\n春来发几枝。\n愿君多采撷，\n此物最相思。',
-    interpretation:'红豆生长在南方的土地上，春天来了不知长出多少新枝。希望你能多采摘一些，因为红豆最能寄托对爱人的相思之情。王维以红豆起兴，语浅情深，将思念之情表达得含蓄而深挚，千百年来成为表达爱情的经典之作。' },
-  { id:6, title:'望庐山瀑布', author:'李白', dynasty:'唐', category:'唐诗',
-    text:'日照香炉生紫烟，\n遥看瀑布挂前川。\n飞流直下三千尺，\n疑是银河落九天。',
-    interpretation:'阳光照耀下，香炉峰升起紫色的云烟；远远望去，瀑布像一条巨大的白练挂在山前。水流飞泻而下，足有三千尺高，让人怀疑是银河从九重天上倾泻下来。李白以极度夸张的笔法描绘庐山瀑布，气势磅礴，想象奇绝，尽显浪漫主义风采。' },
-  { id:7, title:'枫桥夜泊', author:'张继', dynasty:'唐', category:'唐诗',
-    text:'月落乌啼霜满天，\n江枫渔火对愁眠。\n姑苏城外寒山寺，\n夜半钟声到客船。',
-    interpretation:'月亮落下，乌鸦啼叫，寒霜弥漫天空；江边的枫树和渔船的灯火，陪伴着满怀愁绪难以入眠的旅人。姑苏城外寒山寺的钟声，在夜半时分悠悠地传到了客船之上。全诗将夜景、旅愁和钟声熔于一炉，营造出空灵悠远的意境，令人回味无穷。' },
-  { id:8, title:'出塞', author:'王昌龄', dynasty:'唐', category:'唐诗',
-    text:'秦时明月汉时关，\n万里长征人未还。\n但使龙城飞将在，\n不教胡马度阴山。',
-    interpretation:'依旧是秦汉以来的明月和边关，万里出征的将士至今没有回还。只要龙城的飞将军李广还在，就绝不会让敌人骑兵越过阴山。此诗意境雄浑，格调高昂，既表达了对久戍不归将士的同情，又抒发了保家卫国的壮志豪情。' },
-  { id:9, title:'送元二使安西', author:'王维', dynasty:'唐', category:'唐诗',
-    text:'渭城朝雨浥轻尘，\n客舍青青柳色新。\n劝君更尽一杯酒，\n西出阳关无故人。',
-    interpretation:'渭城清晨的细雨润湿了路上的轻尘，客舍旁的柳树被雨水冲洗得格外青翠。请你再干了这杯酒吧，向西出了阳关就再也见不到老朋友了。此诗以景衬情，将惜别之情写得深沉而不伤感，是唐代送别诗中的绝唱。' },
-  { id:10, title:'凉州词', author:'王翰', dynasty:'唐', category:'唐诗',
-    text:'葡萄美酒夜光杯，\n欲饮琵琶马上催。\n醉卧沙场君莫笑，\n古来征战几人回。',
-    interpretation:'甘醇的葡萄美酒盛满在夜光杯中，正想畅饮时，马上琵琶声响起催人出征。就是醉倒在战场上你也莫要笑我，从古至今征战的人有几个能活着回来？诗句豪放中带着悲凉，表现了戍边将士视死如归的英雄气概。' },
-  { id:11, title:'黄鹤楼送孟浩然之广陵', author:'李白', dynasty:'唐', category:'唐诗',
-    text:'故人西辞黄鹤楼，\n烟花三月下扬州。\n孤帆远影碧空尽，\n唯见长江天际流。',
-    interpretation:'老朋友在黄鹤楼向我告别，在这烟花烂漫的三月要东去扬州。孤帆的远影渐渐消失在碧空的尽头，只看见浩浩荡荡的长江水向天边奔流。诗人将离情寄托于江水流逝的景象中，言有尽而意无穷。' },
-  { id:12, title:'早发白帝城', author:'李白', dynasty:'唐', category:'唐诗',
-    text:'朝辞白帝彩云间，\n千里江陵一日还。\n两岸猿声啼不住，\n轻舟已过万重山。',
-    interpretation:'清晨告别彩云缭绕的白帝城，千里之遥的江陵一日即可到达。两岸的猿声还在耳边不停地啼叫，轻快的小舟已经穿过了万重山峦。此诗是李白流放途中遇赦返回时所作，全诗洋溢着历经磨难后重获自由的轻松与喜悦。' },
-  { id:13, title:'悯农', author:'李绅', dynasty:'唐', category:'唐诗',
-    text:'锄禾日当午，\n汗滴禾下土。\n谁知盘中餐，\n粒粒皆辛苦。',
-    interpretation:'烈日当空的正午，农民还在田间锄草，汗水一滴滴洒在禾苗下的泥土中。谁又知道盘中的饭食，每一粒都饱含着农民的辛苦呢？这首诗以朴素的语言道出了粮食的来之不易，千百年来教育着人们珍惜劳动成果。' },
-  { id:14, title:'游子吟', author:'孟郊', dynasty:'唐', category:'唐诗',
-    text:'慈母手中线，\n游子身上衣。\n临行密密缝，\n意恐迟迟归。\n谁言寸草心，\n报得三春晖。',
-    interpretation:'慈爱的母亲手中拿着针线，为即将远行的孩子缝制衣裳。临行前她一针一线缝得密密实实，心中担忧孩子归期太晚。谁说小草般微弱的孝心，能够报答得了春天阳光般温暖的母爱呢？此诗以最朴实的细节表达了最深沉的母爱，感人至深。' },
-  { id:15, title:'山行', author:'杜牧', dynasty:'唐', category:'唐诗',
-    text:'远上寒山石径斜，\n白云深处有人家。\n停车坐爱枫林晚，\n霜叶红于二月花。',
-    interpretation:'一条石头小路蜿蜒曲折地伸向充满秋意的山峦，白云飘浮的地方隐约有几户人家。停下车来是因为喜爱这枫林晚景，那经霜的枫叶比二月的春花还要红艳。诗人以洗练的笔触勾勒出一幅动人的山林秋色图。' },
-  { id:16, title:'清明', author:'杜牧', dynasty:'唐', category:'唐诗',
-    text:'清明时节雨纷纷，\n路上行人欲断魂。\n借问酒家何处有，\n牧童遥指杏花村。',
-    interpretation:'清明时节细雨纷纷飘洒，路上羁旅的行人个个落魄断魂。询问当地之人哪里可以买酒消愁，牧童笑着指向远处杏花盛开的村庄。全诗情景交融，以雨纷纷烘托行人的愁绪，又以杏花村的明亮温暖做结，意境深远，余韵悠长。' },
-  { id:17, title:'咏柳', author:'贺知章', dynasty:'唐', category:'唐诗',
-    text:'碧玉妆成一树高，\n万条垂下绿丝绦。\n不知细叶谁裁出，\n二月春风似剪刀。',
-    interpretation:'高高的柳树像用碧玉装扮而成，万千条柳枝垂下来如同绿色的丝带。不知道这细细的柳叶是谁裁剪出来的呢？原来是二月的春风，它就像一把灵巧的剪刀。诗人以新奇的比喻赞美春天，构思巧妙，生动传神。' },
-  { id:18, title:'望岳', author:'杜甫', dynasty:'唐', category:'唐诗',
-    text:'岱宗夫如何，\n齐鲁青未了。\n造化钟神秀，\n阴阳割昏晓。\n荡胸生曾云，\n决眦入归鸟。\n会当凌绝顶，\n一览众山小。',
-    interpretation:'泰山是怎样的雄伟壮丽？走出齐鲁大地，山色依然历历在目。大自然把神奇秀美都聚集于此，山南山北分出了清晨与黄昏。一定要登上泰山的顶峰，俯瞰群山，它们将变得那样渺小。此诗写尽了泰山的雄浑，也写出了青年杜甫的壮志豪情。' },
-  { id:19, title:'春望', author:'杜甫', dynasty:'唐', category:'唐诗',
-    text:'国破山河在，\n城春草木深。\n感时花溅泪，\n恨别鸟惊心。\n烽火连三月，\n家书抵万金。\n白头搔更短，\n浑欲不胜簪。',
-    interpretation:'国都沦陷，山河依旧在；春天来临，城中草木丛生。感伤时局，看到花开也流泪；怨恨离别，听到鸟鸣也心惊。战火已持续了三个月，一封家书抵得上万两黄金。此诗是杜甫在安史之乱中所作，字字血泪，感人肺腑。' },
-  { id:20, title:'水调歌头', author:'苏轼', dynasty:'宋', category:'宋词',
+  { id:1, title:'水调歌头', author:'苏轼', dynasty:'宋',
     text:'明月几时有？把酒问青天。\n不知天上宫阙，今夕是何年。\n我欲乘风归去，又恐琼楼玉宇，高处不胜寒。\n起舞弄清影，何似在人间。\n\n转朱阁，低绮户，照无眠。\n不应有恨，何事长向别时圆？\n人有悲欢离合，月有阴晴圆缺，此事古难全。\n但愿人长久，千里共婵娟。',
-    interpretation:'苏轼中秋之夜思念弟弟苏辙所作。开篇把酒问月气势豪迈，中段借月抒怀表达对人间生活的热爱，下阕由月圆想到人别，发出"人有悲欢离合，月有阴晴圆缺"的千古浩叹。最后以"但愿人长久，千里共婵娟"作结，将个人思念升华为对天下人的美好祝愿。', isLyric:true },
-  { id:21, title:'念奴娇·赤壁怀古', author:'苏轼', dynasty:'宋', category:'宋词',
+    interpretation:'苏轼中秋夜思念弟弟苏辙所作。开篇把酒问月气势豪迈，中段借月抒怀表达对人间生活的热爱，下阕由月圆想到人别，发出"人有悲欢离合，月有阴晴圆缺"的千古浩叹。最后以"但愿人长久，千里共婵娟"作结，将个人思念升华为对天下人的美好祝愿。' },
+  { id:2, title:'念奴娇·赤壁怀古', author:'苏轼', dynasty:'宋',
     text:'大江东去，浪淘尽，千古风流人物。\n故垒西边，人道是，三国周郎赤壁。\n乱石穿空，惊涛拍岸，卷起千堆雪。\n江山如画，一时多少豪杰。\n\n遥想公瑾当年，小乔初嫁了，雄姿英发。\n羽扇纶巾，谈笑间，樯橹灰飞烟灭。\n故国神游，多情应笑我，早生华发。\n人生如梦，一尊还酹江月。',
-    interpretation:'苏轼豪放词代表作。上阕以"大江东去"开篇展现长江壮阔气势，引出对历史英雄的追忆；下阕描写周瑜少年英姿与赫赫战功，反衬自己年华老去功业未成。全词雄浑苍凉大气磅礴，将写景咏史抒怀融为一体，被誉为"千古绝唱"。', isLyric:true },
-  { id:22, title:'声声慢', author:'李清照', dynasty:'宋', category:'宋词',
-    text:'寻寻觅觅，冷冷清清，凄凄惨惨戚戚。\n乍暖还寒时候，最难将息。\n三杯两盏淡酒，怎敌他、晚来风急。\n雁过也，正伤心，却是旧时相识。\n\n满地黄花堆积，憔悴损，如今有谁堪摘。\n守着窗儿，独自怎生得黑。\n梧桐更兼细雨，到黄昏、点点滴滴。\n这次第，怎一个愁字了得。',
-    interpretation:'李清照南渡后作品，以十四组叠字开篇，将凄凉心境层层推进。词人选取淡酒、晚风、过雁、黄花、梧桐、细雨等意象，将国破家亡夫逝飘零的深沉痛苦融于其中。最后以"怎一个愁字了得"收束，言有尽而愁无穷，是婉约词中愁情的极致表达。', isLyric:true },
-  { id:23, title:'雨霖铃', author:'柳永', dynasty:'宋', category:'宋词',
-    text:'寒蝉凄切，对长亭晚，骤雨初歇。\n都门帐饮无绪，留恋处，兰舟催发。\n执手相看泪眼，竟无语凝噎。\n念去去，千里烟波，暮霭沉沉楚天阔。\n\n多情自古伤离别，更那堪、冷落清秋节。\n今宵酒醒何处？杨柳岸，晓风残月。\n此去经年，应是良辰好景虚设。\n便纵有、千种风情，更与何人说。',
-    interpretation:'柳永代表作，写与恋人离别时难舍难分的情景。上阕写离别时的环境与心情，寒蝉、长亭、骤雨、兰舟构成凄清送别图；下阕设想离别后的孤寂，"杨柳岸晓风残月"以景写情将孤独旅愁渲染到极致。全词层层铺叙情景交融，被誉为宋金十大名曲之一。', isLyric:true },
-  { id:24, title:'满江红', author:'岳飞', dynasty:'宋', category:'宋词',
-    text:'怒发冲冠，凭栏处、潇潇雨歇。\n抬望眼，仰天长啸，壮怀激烈。\n三十功名尘与土，八千里路云和月。\n莫等闲、白了少年头，空悲切。\n\n靖康耻，犹未雪。臣子恨，何时灭。\n驾长车，踏破贺兰山缺。\n壮志饥餐胡虏肉，笑谈渴饮匈奴血。\n待从头、收拾旧山河，朝天阙。',
-    interpretation:'岳飞抒发抗金报国壮志的名篇。上阕以"怒发冲冠"起笔表达杀敌报国的急切心情，下阕直抒胸臆表达雪耻复仇收复失地的坚定决心。全词气势磅礴慷慨激昂，充满强烈的爱国主义精神，千载之下读之仍令人热血沸腾。', isLyric:true },
-  { id:25, title:'青玉案·元夕', author:'辛弃疾', dynasty:'宋', category:'宋词',
-    text:'东风夜放花千树，更吹落、星如雨。\n宝马雕车香满路。\n凤箫声动，玉壶光转，一夜鱼龙舞。\n\n蛾儿雪柳黄金缕，笑语盈盈暗香去。\n众里寻他千百度。\n蓦然回首，那人却在，灯火阑珊处。',
-    interpretation:'描绘元宵夜热闹盛景。上阕极力渲染灯火辉煌车水马龙的繁华；下阕词人在"众里寻他千百度"之后终于在"灯火阑珊处"找到不随波逐流的佳人。这既是写实也是词人自身高洁品格的写照，是千古传诵的爱情与人生哲理名句。', isLyric:true },
-  { id:26, title:'蝶恋花', author:'苏轼', dynasty:'宋', category:'宋词',
-    text:'花褪残红青杏小。\n燕子飞时，绿水人家绕。\n枝上柳绵吹又少，天涯何处无芳草。\n\n墙里秋千墙外道。\n墙外行人，墙里佳人笑。\n笑渐不闻声渐悄，多情却被无情恼。',
-    interpretation:'写春景与春情。上阕写暮春景色，红花凋谢青杏尚小，柳絮飘飞芳草遍天涯，暗含春光易逝的感慨；下阕写墙内佳人笑声引得墙外行人驻足，笑声消失后只剩空自烦恼。"多情却被无情恼"一语道出爱情无奈与人生际遇的感慨。', isLyric:true },
-  { id:27, title:'浣溪沙', author:'晏殊', dynasty:'宋', category:'宋词',
-    text:'一曲新词酒一杯，\n去年天气旧亭台。\n夕阳西下几时回？\n\n无可奈何花落去，\n似曾相识燕归来。\n小园香径独徘徊。',
-    interpretation:'听一曲新词饮一杯美酒，天气还是去年的天气，亭台也是旧时的亭台。夕阳西下何时再回来？花儿落去让人无可奈何，归来的燕子似曾相识。全词以平淡语言写出深沉的时光流逝之感，"无可奈何花落去，似曾相识燕归来"更是千古绝对。' },
-  { id:28, title:'虞美人', author:'李煜', dynasty:'五代', category:'宋词',
-    text:'春花秋月何时了，往事知多少。\n小楼昨夜又东风，故国不堪回首月明中。\n\n雕栏玉砌应犹在，只是朱颜改。\n问君能有几多愁，恰似一江春水向东流。',
-    interpretation:'南唐后主李煜的绝命词。春花秋月本应美好却勾起对往事的无限追忆和对故国的深深怀念。"问君能有几多愁，恰似一江春水向东流"以春水喻愁，将抽象的愁绪化为具体可感的流水，成为千古传诵的名句。' },
-  { id:29, title:'江城子·密州出猎', author:'苏轼', dynasty:'宋', category:'宋词',
-    text:'老夫聊发少年狂，左牵黄，右擎苍。\n锦帽貂裘，千骑卷平冈。\n为报倾城随太守，亲射虎，看孙郎。\n\n酒酣胸胆尚开张，鬓微霜，又何妨。\n持节云中，何日遣冯唐。\n会挽雕弓如满月，西北望，射天狼。',
-    interpretation:'苏轼在密州任上出猎所作。上阕描绘出猎壮观场面意气风发，下阕抒发报国杀敌豪情，即使年岁渐长仍渴望为国效力。全词气势豪迈，一扫传统词风的婉约柔媚，开创了豪放词派新境界。', isLyric:true },
-  { id:30, title:'如梦令', author:'李清照', dynasty:'宋', category:'宋词',
-    text:'常记溪亭日暮，沉醉不知归路。\n兴尽晚回舟，误入藕花深处。\n争渡，争渡，惊起一滩鸥鹭。',
-    interpretation:'李清照早期作品，写春日郊游欢乐情景。常常记起溪边亭中的那个黄昏，喝醉了找不到回家的路。尽兴后划船回去不小心闯入藕花深处，奋力划啊划，惊起了沙滩上一群鸥鹭。全词清新明快画面感极强，表现了少女时代无拘无束的快乐。' },
-  { id:31, title:'破阵子', author:'辛弃疾', dynasty:'宋', category:'宋词',
-    text:'醉里挑灯看剑，梦回吹角连营。\n八百里分麾下炙，五十弦翻塞外声。\n沙场秋点兵。\n\n马作的卢飞快，弓如霹雳弦惊。\n了却君王天下事，赢得生前身后名。\n可怜白发生。',
-    interpretation:'辛弃疾写给好友陈亮。词人醉中挑灯看剑梦回军营峥嵘岁月。上阕写沙场点兵的豪壮场面，下阕写驰骋疆场的英勇，最后一句"可怜白发生"陡然跌落，壮志未酬的悲愤跃然纸上。前后对比鲜明情感跌宕起伏，是豪放词经典之作。', isLyric:true },
-  { id:32, title:'相见欢', author:'李煜', dynasty:'五代', category:'宋词',
-    text:'无言独上西楼，月如钩。\n寂寞梧桐深院锁清秋。\n\n剪不断，理还乱，是离愁。\n别是一般滋味在心头。',
-    interpretation:'默默无言独自登上西楼，天边残月如钩。寂寞梧桐伫立在深深庭院中笼罩在清冷秋色里。那剪也剪不断理也理不清的是亡国去乡的离愁，别有一番滋味萦绕在心头。以极简文字写出极深哀愁，"剪不断理还乱"成为描写愁绪的经典。' },
-  { id:33, title:'醉花阴', author:'李清照', dynasty:'宋', category:'宋词',
-    text:'薄雾浓云愁永昼，瑞脑消金兽。\n佳节又重阳，玉枕纱厨，半夜凉初透。\n\n东篱把酒黄昏后，有暗香盈袖。\n莫道不销魂，帘卷西风，人比黄花瘦。',
-    interpretation:'薄雾浓云让漫长白天更添愁绪，香炉中香料渐渐燃尽。又到重阳佳节，半夜凉意透骨。黄昏后东篱下饮酒，有暗香盈满衣袖。不要说此情此景不令人黯然神伤，西风卷起帘子，帘内人比菊花还要消瘦。"人比黄花瘦"以花喻人写尽思念的憔悴。' },
-  { id:34, title:'临江仙', author:'杨慎', dynasty:'明', category:'诗词',
-    text:'滚滚长江东逝水，浪花淘尽英雄。\n是非成败转头空。\n青山依旧在，几度夕阳红。\n\n白发渔樵江渚上，惯看秋月春风。\n一壶浊酒喜相逢。\n古今多少事，都付笑谈中。',
-    interpretation:'滚滚长江向东流去，浪花淘尽了多少英雄人物。是非成败转眼成空只有青山依旧。江边白发渔翁樵夫早已习惯秋月春风，一壶浊酒与老友相逢共饮，古今多少兴亡大事都成了笑谈中往事。此词意境开阔哲理深邃，被用作《三国演义》开篇词。', isLyric:true },
-  { id:35, title:'鹊桥仙', author:'秦观', dynasty:'宋', category:'宋词',
-    text:'纤云弄巧，飞星传恨，银汉迢迢暗度。\n金风玉露一相逢，便胜却人间无数。\n\n柔情似水，佳期如梦，忍顾鹊桥归路。\n两情若是久长时，又岂在朝朝暮暮。',
-    interpretation:'纤细云彩变幻花样，流星传递相思愁恨，遥远的银河今夜悄悄渡过。金风玉露七夕之夜相逢一次便胜过人间千遍万遍。柔情似水佳期如梦，怎么忍心回头看鹊桥归路。两颗心若是天长地久又何必贪求朝朝暮暮厮守？此词将牛郎织女传说化为永恒爱情箴言。', isLyric:true },
-  { id:36, title:'定风波', author:'苏轼', dynasty:'宋', category:'宋词',
+    interpretation:'苏轼豪放词代表作。上阕以"大江东去"开篇展现长江壮阔气势，引出对历史英雄的追忆；下阕描写周瑜少年英姿，反衬自己年华老去。全词雄浑苍凉，将写景、咏史、抒怀融为一体，被誉为"千古绝唱"。' },
+  { id:3, title:'江城子·乙卯正月二十日夜记梦', author:'苏轼', dynasty:'宋',
+    text:'十年生死两茫茫，不思量，自难忘。\n千里孤坟，无处话凄凉。\n纵使相逢应不识，尘满面，鬓如霜。\n\n夜来幽梦忽还乡，小轩窗，正梳妆。\n相顾无言，惟有泪千行。\n料得年年肠断处，明月夜，短松冈。',
+    interpretation:'苏轼悼念亡妻王弗之作，千古第一悼亡词。上阕写生死相隔十年仍念念不忘，纵使相逢恐已不识的凄凉；下阕写梦中还乡见妻子窗前梳妆，千言万语化作泪千行。全词情真意切，以最朴素的语言道出最深沉的思念，读之令人断肠。' },
+  { id:4, title:'定风波', author:'苏轼', dynasty:'宋',
     text:'莫听穿林打叶声，何妨吟啸且徐行。\n竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。\n\n料峭春风吹酒醒，微冷，山头斜照却相迎。\n回首向来萧瑟处，归去，也无风雨也无晴。',
-    interpretation:'不要在意穿过树林敲打树叶的风雨声，不妨一边吟咏长啸一边悠然前行。竹杖芒鞋比骑马还轻快，有什么可怕？一身蓑衣任凭风吹雨打照样过一生。回头望一眼方才风雨萧瑟处，回去吧，既无所谓风雨也无所谓天晴。此词写尽苏轼面对人生风雨的旷达与超脱。', isLyric:true }
+    interpretation:'苏轼被贬黄州时途遇风雨所作。竹杖芒鞋胜过骑马，一身蓑衣任凭风吹雨打。回头望去，既无所谓风雨也无所谓天晴。此词写尽苏轼面对人生风雨的旷达与超脱，是豪放词中最具哲理的名篇。' },
+  { id:5, title:'蝶恋花·春景', author:'苏轼', dynasty:'宋',
+    text:'花褪残红青杏小。\n燕子飞时，绿水人家绕。\n枝上柳绵吹又少，天涯何处无芳草。\n\n墙里秋千墙外道。\n墙外行人，墙里佳人笑。\n笑渐不闻声渐悄，多情却被无情恼。',
+    interpretation:'上阕写暮春景色，红花凋谢青杏尚小，柳絮飘飞芳草遍天涯；下阕写墙内佳人笑声引得墙外行人驻足，"多情却被无情恼"一语道出人生际遇的无奈与感慨。' },
+  { id:6, title:'江城子·密州出猎', author:'苏轼', dynasty:'宋',
+    text:'老夫聊发少年狂，左牵黄，右擎苍。\n锦帽貂裘，千骑卷平冈。\n为报倾城随太守，亲射虎，看孙郎。\n\n酒酣胸胆尚开张，鬓微霜，又何妨。\n持节云中，何日遣冯唐。\n会挽雕弓如满月，西北望，射天狼。',
+    interpretation:'苏轼在密州任上出猎所作。上阕描绘出猎壮观场面，下阕抒发报国杀敌豪情。即使鬓发微霜仍渴望为国效力，"会挽雕弓如满月，西北望，射天狼"尽显英雄气概。' },
+  { id:7, title:'卜算子·黄州定慧院寓居作', author:'苏轼', dynasty:'宋',
+    text:'缺月挂疏桐，漏断人初静。\n谁见幽人独往来，缥缈孤鸿影。\n\n惊起却回头，有恨无人省。\n拣尽寒枝不肯栖，寂寞沙洲冷。',
+    interpretation:'苏轼被贬黄州时所作。以孤鸿自喻，缺月疏桐下独自徘徊。宁可拣尽寒枝也不肯随波逐流，最后独守寂寞沙洲。"拣尽寒枝不肯栖"是词人高洁品格的写照，冷寂之中见傲骨。' },
+  { id:8, title:'临江仙·夜归临皋', author:'苏轼', dynasty:'宋',
+    text:'夜饮东坡醒复醉，归来仿佛三更。\n家童鼻息已雷鸣。\n敲门都不应，倚杖听江声。\n\n长恨此身非我有，何时忘却营营。\n夜阑风静縠纹平。\n小舟从此逝，江海寄余生。',
+    interpretation:'苏轼夜饮归来的随性之作。敲门不应便倚杖听江，于夜深人静之际顿生归隐之念。"小舟从此逝，江海寄余生"表达了超脱尘世、归隐江湖的向往，潇洒旷达尽在其中。' },
+  { id:9, title:'望江南·超然台作', author:'苏轼', dynasty:'宋',
+    text:'春未老，风细柳斜斜。\n试上超然台上看，半壕春水一城花。\n烟雨暗千家。\n\n寒食后，酒醒却咨嗟。\n休对故人思故国，且将新火试新茶。\n诗酒趁年华。',
+    interpretation:'苏轼登超然台远眺所作。春水半壕、花开满城，烟雨朦胧中万家灯火。寒食过后酒醒叹息，不如用新火煮新茶，趁着大好年华享受诗酒人生。"诗酒趁年华"是对生命最好的态度。' },
+  { id:10, title:'声声慢', author:'李清照', dynasty:'宋',
+    text:'寻寻觅觅，冷冷清清，凄凄惨惨戚戚。\n乍暖还寒时候，最难将息。\n三杯两盏淡酒，怎敌他、晚来风急。\n雁过也，正伤心，却是旧时相识。\n\n满地黄花堆积，憔悴损，如今有谁堪摘。\n守着窗儿，独自怎生得黑。\n梧桐更兼细雨，到黄昏、点点滴滴。\n这次第，怎一个愁字了得。',
+    interpretation:'李清照南渡后作品，以十四组叠字开篇创词史先河。淡酒、晚风、过雁、黄花、梧桐、细雨，将国破家亡夫逝飘零之痛融于其中。"怎一个愁字了得"言有尽而愁无穷，是婉约词愁情的极致。' },
+  { id:11, title:'如梦令', author:'李清照', dynasty:'宋',
+    text:'常记溪亭日暮，沉醉不知归路。\n兴尽晚回舟，误入藕花深处。\n争渡，争渡，惊起一滩鸥鹭。',
+    interpretation:'李清照早年作品，写春日郊游之乐。喝醉了找不到回家的路，划船误入藕花深处，奋力划桨惊起沙鸥白鹭。全词清新明快，画面感极强，定格了少女时代最无忧的快乐瞬间。' },
+  { id:12, title:'醉花阴', author:'李清照', dynasty:'宋',
+    text:'薄雾浓云愁永昼，瑞脑消金兽。\n佳节又重阳，玉枕纱厨，半夜凉初透。\n\n东篱把酒黄昏后，有暗香盈袖。\n莫道不销魂，帘卷西风，人比黄花瘦。',
+    interpretation:'重阳佳节思念丈夫赵明诚所作。薄雾浓云愁绪漫长，半夜凉意透骨。黄昏后东篱独酌，西风卷帘，人比菊花还要消瘦。"人比黄花瘦"以花喻人，写尽思念的憔悴与深情。' },
+  { id:13, title:'一剪梅', author:'李清照', dynasty:'宋',
+    text:'红藕香残玉簟秋。\n轻解罗裳，独上兰舟。\n云中谁寄锦书来，雁字回时，月满西楼。\n\n花自飘零水自流。\n一种相思，两处闲愁。\n此情无计可消除，才下眉头，却上心头。',
+    interpretation:'李清照思夫名篇。红藕香残、独上兰舟，盼望着云中锦书；花飘水流，一种相思化作两处闲愁。"才下眉头，却上心头"将思念的缠绵悱恻写到极致，是无法消解的深情。' },
+  { id:14, title:'武陵春·春晚', author:'李清照', dynasty:'宋',
+    text:'风住尘香花已尽，日晚倦梳头。\n物是人非事事休，欲语泪先流。\n\n闻说双溪春尚好，也拟泛轻舟。\n只恐双溪舴艋舟，载不动许多愁。',
+    interpretation:'李清照晚年避乱金华时所作。风停花尽，物是人非；听说双溪春色尚好想去泛舟，却又怕小船载不动心中那许多愁。将无形的愁绪赋予重量，"载不动许多愁"是千古愁句。' },
+  { id:15, title:'点绛唇', author:'李清照', dynasty:'宋',
+    text:'蹴罢秋千，起来慵整纤纤手。\n露浓花瘦，薄汗轻衣透。\n\n见客入来，袜刬金钗溜。\n和羞走，倚门回首，却把青梅嗅。',
+    interpretation:'李清照少女时代的生活剪影。刚荡完秋千，汗透轻衣；忽见客人来访，害羞得袜子都掉了。倚门回首，假装嗅青梅，实则偷看客人。寥寥数笔，将少女的羞涩与俏皮描绘得活灵活现。' },
+  { id:16, title:'青玉案·元夕', author:'辛弃疾', dynasty:'宋',
+    text:'东风夜放花千树，更吹落、星如雨。\n宝马雕车香满路。\n凤箫声动，玉壶光转，一夜鱼龙舞。\n\n蛾儿雪柳黄金缕，笑语盈盈暗香去。\n众里寻他千百度。\n蓦然回首，那人却在，灯火阑珊处。',
+    interpretation:'元宵夜的热闹盛景中寻找心上人。"众里寻他千百度，蓦然回首，那人却在灯火阑珊处"是千古爱情名句，也是词人不随波逐流的高洁品格的写照。' },
+  { id:17, title:'破阵子·为陈同甫赋壮词以寄之', author:'辛弃疾', dynasty:'宋',
+    text:'醉里挑灯看剑，梦回吹角连营。\n八百里分麾下炙，五十弦翻塞外声。\n沙场秋点兵。\n\n马作的卢飞快，弓如霹雳弦惊。\n了却君王天下事，赢得生前身后名。\n可怜白发生。',
+    interpretation:'辛弃疾写给好友陈亮的壮词。上阕写沙场点兵的豪壮，下阕写驰骋疆场的英勇，最后一句"可怜白发生"陡然跌落，壮志未酬的悲愤跃然纸上，落差之间见英雄泪。' },
+  { id:18, title:'永遇乐·京口北固亭怀古', author:'辛弃疾', dynasty:'宋',
+    text:'千古江山，英雄无觅，孙仲谋处。\n舞榭歌台，风流总被，雨打风吹去。\n斜阳草树，寻常巷陌，人道寄奴曾住。\n想当年，金戈铁马，气吞万里如虎。\n\n元嘉草草，封狼居胥，赢得仓皇北顾。\n四十三年，望中犹记，烽火扬州路。\n可堪回首，佛狸祠下，一片神鸦社鼓。\n凭谁问，廉颇老矣，尚能饭否。',
+    interpretation:'辛弃疾晚年登北固亭怀古。追怀孙权、刘裕的英雄业绩，对比如今的仓皇北顾。最后以廉颇自比——"凭谁问，廉颇老矣，尚能饭否？"老当益壮的报国之心令人动容。' },
+  { id:19, title:'菩萨蛮·书江西造口壁', author:'辛弃疾', dynasty:'宋',
+    text:'郁孤台下清江水，中间多少行人泪。\n西北望长安，可怜无数山。\n\n青山遮不住，毕竟东流去。\n江晚正愁余，山深闻鹧鸪。',
+    interpretation:'辛弃疾途经造口时题壁之作。郁孤台下的江水融入了多少流离失所者的眼泪。青山遮不住江水东流，正如任何力量也阻挡不了收复故土的决心。山深闻鹧鸪，更添寂寥。' },
+  { id:20, title:'西江月·夜行黄沙道中', author:'辛弃疾', dynasty:'宋',
+    text:'明月别枝惊鹊，清风半夜鸣蝉。\n稻花香里说丰年，听取蛙声一片。\n\n七八个星天外，两三点雨山前。\n旧时茅店社林边，路转溪桥忽见。',
+    interpretation:'辛弃疾夜行黄沙道中所见田园风光。明月惊鹊、清风鸣蝉、稻花飘香、蛙声一片，七八颗星、两三点雨，最后路转溪桥忽见旧时茅店。笔触轻快，是豪放词人难得的清新之作。' },
+  { id:21, title:'清平乐·村居', author:'辛弃疾', dynasty:'宋',
+    text:'茅檐低小，溪上青青草。\n醉里吴音相媚好，白发谁家翁媪。\n\n大儿锄豆溪东，中儿正织鸡笼。\n最喜小儿亡赖，溪头卧剥莲蓬。',
+    interpretation:'辛弃疾笔下最温馨的田园画卷。低矮茅檐、青青溪草，白发翁媪醉里吴音软语。大儿锄豆、中儿织笼、小儿卧剥莲蓬，一家五口其乐融融，平淡之中见人间至味。' },
+  { id:22, title:'南乡子·登京口北固亭有怀', author:'辛弃疾', dynasty:'宋',
+    text:'何处望神州？满眼风光北固楼。\n千古兴亡多少事？悠悠。\n不尽长江滚滚流。\n\n年少万兜鍪，坐断东南战未休。\n天下英雄谁敌手？曹刘。\n生子当如孙仲谋。',
+    interpretation:'辛弃疾再登北固楼感慨万千。满眼风光中追问千古兴亡，长江滚滚不尽。追忆孙权年少英雄坐断东南，"生子当如孙仲谋"既是对英雄的赞颂，也是对当世的深沉叹息。' },
+  { id:23, title:'丑奴儿·书博山道中壁', author:'辛弃疾', dynasty:'宋',
+    text:'少年不识愁滋味，爱上层楼。\n爱上层楼，为赋新词强说愁。\n\n而今识尽愁滋味，欲说还休。\n欲说还休，却道天凉好个秋。',
+    interpretation:'辛弃疾被弹劾闲居时所作。年少时不懂什么是愁却偏要说愁，到如今尝尽愁滋味反而欲说还休，只轻描淡写一句"天凉好个秋"。全词以极简笔墨写出沧桑巨变，言浅意深。' },
+  { id:24, title:'雨霖铃', author:'柳永', dynasty:'宋',
+    text:'寒蝉凄切，对长亭晚，骤雨初歇。\n都门帐饮无绪，留恋处，兰舟催发。\n执手相看泪眼，竟无语凝噎。\n念去去，千里烟波，暮霭沉沉楚天阔。\n\n多情自古伤离别，更那堪、冷落清秋节。\n今宵酒醒何处？杨柳岸，晓风残月。\n此去经年，应是良辰好景虚设。\n便纵有、千种风情，更与何人说。',
+    interpretation:'柳永写离别名篇。"执手相看泪眼，竟无语凝噎"写尽离别之痛；"杨柳岸，晓风残月"以景写情，将孤独旅愁渲染到极致。全词层层铺叙情景交融，被誉为宋金十大名曲之一。' },
+  { id:25, title:'蝶恋花·伫倚危楼风细细', author:'柳永', dynasty:'宋',
+    text:'伫倚危楼风细细，望极春愁，黯黯生天际。\n草色烟光残照里，无言谁会凭阑意。\n\n拟把疏狂图一醉，对酒当歌，强乐还无味。\n衣带渐宽终不悔，为伊消得人憔悴。',
+    interpretation:'柳永登高怀人之作。伫倚危楼望尽春愁，想借酒浇愁却强乐无味。最后发出"衣带渐宽终不悔，为伊消得人憔悴"的爱情宣言，成为千古传诵的深情名句。' },
+  { id:26, title:'望海潮', author:'柳永', dynasty:'宋',
+    text:'东南形胜，三吴都会，钱塘自古繁华。\n烟柳画桥，风帘翠幕，参差十万人家。\n云树绕堤沙，怒涛卷霜雪，天堑无涯。\n市列珠玑，户盈罗绮，竞豪奢。\n\n重湖叠巘清嘉，有三秋桂子，十里荷花。\n羌管弄晴，菱歌泛夜，嬉嬉钓叟莲娃。\n千骑拥高牙，乘醉听箫鼓，吟赏烟霞。\n异日图将好景，归去凤池夸。',
+    interpretation:'柳永笔下的杭州繁华图。烟柳画桥、十万人家，钱塘怒涛卷起千堆雪。三秋桂子十里荷花，羌管菱歌钓叟莲娃。此词极尽铺陈之能事，据说金主完颜亮读后遂起投鞭渡江之志。' },
+  { id:27, title:'八声甘州', author:'柳永', dynasty:'宋',
+    text:'对潇潇暮雨洒江天，一番洗清秋。\n渐霜风凄紧，关河冷落，残照当楼。\n是处红衰翠减，苒苒物华休。\n惟有长江水，无语东流。\n\n不忍登高临远，望故乡渺邈，归思难收。\n叹年来踪迹，何事苦淹留。\n想佳人、妆楼颙望，误几回、天际识归舟。\n争知我、倚栏杆处，正恁凝愁。',
+    interpretation:'柳永羁旅思乡之作。暮雨江天洗出清秋，霜风凄紧关河冷落。长江水无语东流，归思难收。想象故乡佳人在妆楼上一次次误认归舟，而自己也在倚栏凝愁。两地相思一脉相连。' },
+  { id:28, title:'满江红', author:'岳飞', dynasty:'宋',
+    text:'怒发冲冠，凭栏处、潇潇雨歇。\n抬望眼，仰天长啸，壮怀激烈。\n三十功名尘与土，八千里路云和月。\n莫等闲、白了少年头，空悲切。\n\n靖康耻，犹未雪。臣子恨，何时灭。\n驾长车，踏破贺兰山缺。\n壮志饥餐胡虏肉，笑谈渴饮匈奴血。\n待从头、收拾旧山河，朝天阙。',
+    interpretation:'岳飞抗金报国的千古壮词。"莫等闲，白了少年头，空悲切"是激励无数人的警句。全词气势磅礴慷慨激昂，充满强烈的爱国主义精神，千载之下读之仍令人热血沸腾。' },
+  { id:29, title:'浣溪沙', author:'晏殊', dynasty:'宋',
+    text:'一曲新词酒一杯，\n去年天气旧亭台。\n夕阳西下几时回？\n\n无可奈何花落去，\n似曾相识燕归来。\n小园香径独徘徊。',
+    interpretation:'一曲新词一杯酒，天气亭台都还是去年的样子，但夕阳西下几时能再回来？花落去让人无可奈何，归来的燕子似曾相识。"无可奈何花落去，似曾相识燕归来"以极平淡的语言写出极深沉的时间感慨，千古绝对。' },
+  { id:30, title:'蝶恋花·槛菊愁烟兰泣露', author:'晏殊', dynasty:'宋',
+    text:'槛菊愁烟兰泣露，罗幕轻寒，燕子双飞去。\n明月不谙离恨苦，斜光到晓穿朱户。\n\n昨夜西风凋碧树，独上高楼，望尽天涯路。\n欲寄彩笺兼尺素，山长水阔知何处。',
+    interpretation:'晏殊写离愁别恨。"昨夜西风凋碧树，独上高楼，望尽天涯路"是千古名句，王国维将其列为古今成大事业者第一境界。欲寄书信却不知人在何方，山长水阔，怅惘无限。' },
+  { id:31, title:'鹊桥仙', author:'秦观', dynasty:'宋',
+    text:'纤云弄巧，飞星传恨，银汉迢迢暗度。\n金风玉露一相逢，便胜却人间无数。\n\n柔情似水，佳期如梦，忍顾鹊桥归路。\n两情若是久长时，又岂在朝朝暮暮。',
+    interpretation:'七夕咏牛郎织女。"金风玉露一相逢，便胜却人间无数"写相逢之珍贵；"两情若是久长时，又岂在朝朝暮暮"将男女之情升华为永恒的爱情箴言，意境高远。' },
+  { id:32, title:'浣溪沙·漠漠轻寒上小楼', author:'秦观', dynasty:'宋',
+    text:'漠漠轻寒上小楼，晓阴无赖似穷秋。\n淡烟流水画屏幽。\n\n自在飞花轻似梦，无边丝雨细如愁。\n宝帘闲挂小银钩。',
+    interpretation:'秦观婉约词代表作。轻寒晓阴中独上小楼，屏风上淡烟流水幽幽。"自在飞花轻似梦，无边丝雨细如愁"以飞花喻梦、丝雨喻愁，将无形之情化为可见之景，精致婉约至极。' },
+  { id:33, title:'虞美人', author:'李煜', dynasty:'五代',
+    text:'春花秋月何时了，往事知多少。\n小楼昨夜又东风，故国不堪回首月明中。\n\n雕栏玉砌应犹在，只是朱颜改。\n问君能有几多愁，恰似一江春水向东流。',
+    interpretation:'李煜绝命词。春花秋月勾起对故国的无限追忆。"问君能有几多愁，恰似一江春水向东流"以春水喻愁，将抽象的愁绪化为奔腾不息的流水，气象宏大，千古传诵。' },
+  { id:34, title:'相见欢', author:'李煜', dynasty:'五代',
+    text:'无言独上西楼，月如钩。\n寂寞梧桐深院锁清秋。\n\n剪不断，理还乱，是离愁。\n别是一般滋味在心头。',
+    interpretation:'无言独登西楼，残月如钩，寂寞梧桐锁住清秋。"剪不断，理还乱"是离愁最精准的画像——越想摆脱越纠缠不休。以极简文字写出极深哀愁，千古愁词之冠。' },
+  { id:35, title:'浪淘沙令', author:'李煜', dynasty:'五代',
+    text:'帘外雨潺潺，春意阑珊。\n罗衾不耐五更寒。\n梦里不知身是客，一晌贪欢。\n\n独自莫凭栏，无限江山。\n别时容易见时难。\n流水落花春去也，天上人间。',
+    interpretation:'李煜被囚汴京时所作。帘外雨声潺潺春意将尽，梦里还以为是故国君王，醒来才知身在囚笼。"流水落花春去也，天上人间"将亡国之痛写得痛彻心扉，令人不忍卒读。' },
+  { id:36, title:'蝶恋花·庭院深深深几许', author:'欧阳修', dynasty:'宋',
+    text:'庭院深深深几许，杨柳堆烟，帘幕无重数。\n玉勒雕鞍游冶处，楼高不见章台路。\n\n雨横风狂三月暮，门掩黄昏，无计留春住。\n泪眼问花花不语，乱红飞过秋千去。',
+    interpretation:'欧阳修闺怨词。庭院深深，杨柳如烟，雨横风狂的暮春黄昏，无计留春。"泪眼问花花不语，乱红飞过秋千去"以花衬人，将幽怨写到无言以对的极致。' },
+  { id:37, title:'生查子·元夕', author:'欧阳修', dynasty:'宋',
+    text:'去年元夜时，花市灯如昼。\n月上柳梢头，人约黄昏后。\n\n今年元夜时，月与灯依旧。\n不见去年人，泪湿春衫袖。',
+    interpretation:'元宵节怀人之作。去年元夜花灯如昼，"月上柳梢头，人约黄昏后"是爱情最美的画面。今年灯月依旧却不见故人，泪湿衣袖。以今昔对比写出物是人非的伤感，简洁而动人。' },
+  { id:38, title:'渔家傲·秋思', author:'范仲淹', dynasty:'宋',
+    text:'塞下秋来风景异，衡阳雁去无留意。\n四面边声连角起。\n千嶂里，长烟落日孤城闭。\n\n浊酒一杯家万里，燕然未勒归无计。\n羌管悠悠霜满地。\n人不寐，将军白发征夫泪。',
+    interpretation:'范仲淹戍边时所作，开豪放词先声。塞下秋来雁去无留意，千嶂长烟中孤城紧闭。浊酒一杯想到万里之外的家乡，但战功未立归期无计。"将军白发征夫泪"道尽戍边将士的辛酸。' },
+  { id:39, title:'苏幕遮·怀旧', author:'范仲淹', dynasty:'宋',
+    text:'碧云天，黄叶地，秋色连波，波上寒烟翠。\n山映斜阳天接水，芳草无情，更在斜阳外。\n\n黯乡魂，追旅思，夜夜除非，好梦留人睡。\n明月楼高休独倚，酒入愁肠，化作相思泪。',
+    interpretation:'范仲淹羁旅怀乡之作。碧云天黄叶地，秋色连波寒烟翠，开篇便是一幅辽阔的秋景图。夜夜好梦留人睡，酒入愁肠却化作相思泪。以壮阔之景写细腻之情，别开生面。' },
+  { id:40, title:'钗头凤', author:'陆游', dynasty:'宋',
+    text:'红酥手，黄縢酒，满城春色宫墙柳。\n东风恶，欢情薄。\n一怀愁绪，几年离索。\n错、错、错。\n\n春如旧，人空瘦，泪痕红浥鲛绡透。\n桃花落，闲池阁。\n山盟虽在，锦书难托。\n莫、莫、莫。',
+    interpretation:'陆游与表妹唐婉被迫分离后，于沈园重逢所作。红酥手黄縢酒犹在，人却已非。一连三个"错、错、错"道尽悔恨；三个"莫、莫、莫"说尽无奈。字字血泪，是中国文学史上最痛彻心扉的爱情词。' }
 ];
 
 // ==================== 应用逻辑 ====================
@@ -343,7 +350,7 @@ function formatDate() {
   var weekdays = ['日', '一', '二', '三', '四', '五', '六'];
   return {
     main: today.getFullYear() + '年' + (today.getMonth() + 1) + '月' + today.getDate() + '日',
-    sub: '星期' + weekdays[today.getDay()] + ' · 吉日'
+    sub: '星期' + weekdays[today.getDay()] + ' · 词韵流芳'
   };
 }
 
@@ -354,26 +361,17 @@ function renderPoem() {
 
   document.getElementById('dateMain').textContent = date.main;
   document.getElementById('dateSub').textContent = date.sub;
-  document.getElementById('categoryTag').textContent = poem.category;
   document.getElementById('poemTitle').textContent = poem.title;
   document.getElementById('poemAuthor').innerHTML =
     '<span class="dynasty">〔' + poem.dynasty + '〕</span>' + poem.author;
   document.getElementById('interpretation').textContent = poem.interpretation;
-  document.getElementById('seal').textContent = poem.category === '唐诗' ? '诗' : '词';
 
   var bodyEl = document.getElementById('poemBody');
-  bodyEl.className = 'poem-body';
-  if (poem.isLyric) bodyEl.classList.add('lyric');
   bodyEl.innerHTML = poem.text.replace(/\n/g, '<br>');
 
-  document.getElementById('bgChar1').textContent = poem.category === '唐诗' ? '诗' : '词';
-  document.getElementById('bgChar2').textContent = poem.category === '唐诗' ? '唐' : '宋';
-
-  // 更新页面计数器
   document.getElementById('pageCounter').textContent =
     '第 ' + (idx + 1) + ' 首 / 共 ' + poems.length + ' 首';
 
-  // 更新按钮状态
   updateBtn();
   updateTodayBtn();
 
@@ -431,11 +429,7 @@ function goToday() {
 
 function updateTodayBtn() {
   var btn = document.getElementById('btnToday');
-  if (currentIndex === getTodayIndex()) {
-    btn.style.display = 'none';
-  } else {
-    btn.style.display = 'inline-flex';
-  }
+  btn.style.display = (currentIndex === getTodayIndex()) ? 'none' : 'inline-flex';
 }
 
 function updateBtn() {
@@ -449,7 +443,6 @@ function updateBtn() {
   }
 }
 
-// 左右箭头键盘翻页
 document.addEventListener('keydown', function(e) {
   if (e.code === 'ArrowLeft')  { e.preventDefault(); prevPoem(); }
   if (e.code === 'ArrowRight') { e.preventDefault(); nextPoem(); }
@@ -461,12 +454,10 @@ document.addEventListener('keydown', function(e) {
 
 window.addEventListener('beforeunload', function() { speechSynth.cancel(); });
 
-// 初始化
 speechSynth.getVoices();
 speechSynth.onvoiceschanged = function() { speechSynth.getVoices(); };
 renderPoem();
 
-// 每天午夜自动刷新回今日
 var now = new Date();
 var msToMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now;
 setTimeout(function() {
