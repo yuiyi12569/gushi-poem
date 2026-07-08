@@ -1,4 +1,4 @@
-var CACHE_NAME = 'poem-v1';
+var CACHE_NAME = 'poem-v2';
 var FILES_TO_CACHE = [
   'index.htmll',
   'manifest.json',
