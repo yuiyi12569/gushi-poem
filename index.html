@@ -95,14 +95,17 @@
     font-size: 15px; line-height: 2; color: var(--text-light); letter-spacing: 1px;
   }
 
-  .button-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .button-row {
+    display: flex; justify-content: center; align-items: center;
+    gap: 8px; flex-wrap: wrap;
+  }
 
   .btn {
-    font-family: inherit; font-size: 15px; letter-spacing: 3px;
-    padding: 10px 28px; border: 1px solid var(--border);
+    font-family: inherit; font-size: 13px; letter-spacing: 2px;
+    padding: 8px 16px; border: 1px solid var(--border);
     background: var(--card-bg); color: var(--accent); cursor: pointer;
     border-radius: 2px; transition: all 0.3s ease;
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 4px;
   }
   .btn:hover {
     background: var(--accent); color: #fdfaf3;
@@ -111,6 +114,12 @@
   .btn.playing {
     background: var(--red-seal); color: #fff;
     border-color: var(--red-seal); animation: pulse 1.5s infinite;
+  }
+  .btn.btn-today {
+    border-color: var(--gold); color: var(--gold);
+  }
+  .btn.btn-today:hover {
+    background: var(--gold); color: #fff; border-color: var(--gold);
   }
   @keyframes pulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(196,30,58,0.3); }
@@ -144,6 +153,12 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* 页面计数器 */
+  .page-counter {
+    text-align: center; font-size: 12px; color: var(--border);
+    letter-spacing: 2px; margin-top: 8px;
+  }
+
   @media (max-width: 600px) {
     .card { padding: 32px 20px 28px; }
     .poem-title { font-size: 26px; letter-spacing: 4px; }
@@ -151,7 +166,7 @@
     .poem-body.lyric { font-size: 15px; }
     .date-main { font-size: 22px; }
     .seal { width: 40px; height: 40px; font-size: 16px; bottom: 18px; right: 18px; }
-    .btn { font-size: 13px; padding: 8px 20px; letter-spacing: 2px; }
+    .btn { font-size: 12px; padding: 7px 12px; letter-spacing: 1px; }
   }
 </style>
 </head>
@@ -176,9 +191,17 @@
       <div class="interpretation-label">【 赏 析 】</div>
       <div class="interpretation-text" id="interpretation"></div>
     </div>
+
     <div class="button-row">
+      <button class="btn" onclick="prevPoem()">◀ 上一首</button>
       <button class="btn" id="btnSpeak" onclick="toggleSpeak()">🔊 朗 读</button>
+      <button class="btn" onclick="nextPoem()">下一首 ▶</button>
     </div>
+    <div class="button-row" style="margin-top:10px">
+      <button class="btn btn-today" id="btnToday" onclick="goToday()" style="display:none">🏠 回到今日</button>
+    </div>
+    <div class="page-counter" id="pageCounter"></div>
+
     <div class="seal" id="seal">诗</div>
   </div>
 
@@ -191,7 +214,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 
-// ==================== 诗词数据库 ====================
+// ==================== 诗词数据库（36首） ====================
 var poems = [
   { id:1, title:'静夜思', author:'李白', dynasty:'唐', category:'唐诗',
     text:'床前明月光，\n疑是地上霜。\n举头望明月，\n低头思故乡。',
@@ -306,6 +329,7 @@ var poems = [
 // ==================== 应用逻辑 ====================
 var isSpeaking = false;
 var speechSynth = window.speechSynthesis;
+var currentIndex = getTodayIndex();
 
 function getTodayIndex() {
   var today = new Date();
@@ -324,7 +348,7 @@ function formatDate() {
 }
 
 function renderPoem() {
-  var idx = getTodayIndex();
+  var idx = currentIndex;
   var poem = poems[idx];
   var date = formatDate();
 
@@ -345,6 +369,14 @@ function renderPoem() {
   document.getElementById('bgChar1').textContent = poem.category === '唐诗' ? '诗' : '词';
   document.getElementById('bgChar2').textContent = poem.category === '唐诗' ? '唐' : '宋';
 
+  // 更新页面计数器
+  document.getElementById('pageCounter').textContent =
+    '第 ' + (idx + 1) + ' 首 / 共 ' + poems.length + ' 首';
+
+  // 更新按钮状态
+  updateBtn();
+  updateTodayBtn();
+
   var card = document.getElementById('card');
   card.classList.remove('fade-in');
   void card.offsetWidth;
@@ -352,7 +384,7 @@ function renderPoem() {
 }
 
 function speakPoem() {
-  var poem = poems[getTodayIndex()];
+  var poem = poems[currentIndex];
   var text = poem.title + '。' + poem.dynasty + '代，' + poem.author + '。';
   text += poem.text.replace(/\n/g, '。');
 
@@ -382,6 +414,30 @@ function toggleSpeak() {
   if (isSpeaking) stopSpeaking(); else speakPoem();
 }
 
+function nextPoem() {
+  currentIndex = (currentIndex + 1) % poems.length;
+  renderPoem();
+}
+
+function prevPoem() {
+  currentIndex = (currentIndex - 1 + poems.length) % poems.length;
+  renderPoem();
+}
+
+function goToday() {
+  currentIndex = getTodayIndex();
+  renderPoem();
+}
+
+function updateTodayBtn() {
+  var btn = document.getElementById('btnToday');
+  if (currentIndex === getTodayIndex()) {
+    btn.style.display = 'none';
+  } else {
+    btn.style.display = 'inline-flex';
+  }
+}
+
 function updateBtn() {
   var btn = document.getElementById('btnSpeak');
   if (isSpeaking) {
@@ -393,8 +449,10 @@ function updateBtn() {
   }
 }
 
-// 空格键朗读
+// 左右箭头键盘翻页
 document.addEventListener('keydown', function(e) {
+  if (e.code === 'ArrowLeft')  { e.preventDefault(); prevPoem(); }
+  if (e.code === 'ArrowRight') { e.preventDefault(); nextPoem(); }
   if (e.code === 'Space' && e.target === document.body) {
     e.preventDefault();
     toggleSpeak();
@@ -403,17 +461,21 @@ document.addEventListener('keydown', function(e) {
 
 window.addEventListener('beforeunload', function() { speechSynth.cancel(); });
 
-// 初始化：预加载语音
+// 初始化
 speechSynth.getVoices();
 speechSynth.onvoiceschanged = function() { speechSynth.getVoices(); };
 renderPoem();
 
-// 每天午夜自动刷新
+// 每天午夜自动刷新回今日
 var now = new Date();
 var msToMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now;
 setTimeout(function() {
+  currentIndex = getTodayIndex();
   renderPoem();
-  setInterval(renderPoem, 86400000);
+  setInterval(function() {
+    currentIndex = getTodayIndex();
+    renderPoem();
+  }, 86400000);
 }, msToMidnight + 1000);
 </script>
 </body>
